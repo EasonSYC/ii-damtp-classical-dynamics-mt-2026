@@ -69,11 +69,11 @@ If \(f\pqty{v}\) is strictly convex, so too is \(\legendre{f}\pqty{p}\), and if 
     \end{align}
 \end{subequations}
 
-At a critical point, we have
+At a critical point of the supremum, differentiation with respect to \(p\) gives
 \begin{equation}
     \pqty{w - v} - p \pdv{v}{p} + \dv{f}{v} \pdv{v}{p} = 0,
 \end{equation}
-but recall we have \(p = f'\pqty{v}\). Therefore, \(w = v\) at the critical point, an we have
+and since \(p = f'\pqty{v}\), this gives \(w = v\) and hence
 \begin{equation}
     \llegendre{f}\pqty{v} = f\pqty{v}
 \end{equation}
@@ -112,7 +112,7 @@ and therefore the supremum is taken at the critical point \(p_a = \pdv{L}{\dot{q
 
 Also note that since the domain \(\dot{q}^a \in \RR^n\), we have 
 \begin{equation}
-    p_a = T_{ab} \dot{q}^b - C_a \in \RR^n,
+    p_a = T_{ab} \dot{q}^b + C_a \in \RR^n,
 \end{equation}
 so the domain of \(\dot{q}^a\) and \(p_a\) are equivalent.
 
@@ -131,7 +131,7 @@ Using the Euler--Lagrange equations, we have
         &= \dot{p}_a \dd{q^a} + p_a \dd{\dot{q}^a} + \pdv{L}{t} \dd{t},
     \end{align}
 \end{subequations}
-but we we also have \(H = p_Q \dot{q}^a - L\), so since \(H = H\pqty{p, q, t}\), we have
+but we also have \(H = p_a \dot{q}^a - L\), so since \(H = H\pqty{p, q, t}\), we have
 \begin{equation}
     \dd{H} = \pdv{H}{p_a} \dd{p_a} + \pdv{H}{q^a} \dd{q^a} + \pdv{H}{t} \dd{t},
 \end{equation}
@@ -244,7 +244,7 @@ Comparing coefficients gives \term{Hamilton's equations}
             z\pqty{t} &= \frac{p_z}{m} \pqty{t - t_0},
         \end{align}
     \end{subequations}
-    where \(\omega = \flatfrac{eR}{m}\) is called the \term{cyclotron frequence}, and \(R, t_0\) are constants of integration. So our charged particle follows a helical path, drifting in the \(z\) direction, whilst rotating in the \(x\)-\(y\) plane. 
+    where \(\omega = \flatfrac{eB}{m}\) is the signed \term{cyclotron frequency}, and \(R, t_0\) are constants of integration. Thus the charged particle follows a helical path, drifting in the \(z\) direction while rotating in the \(x\)-\(y\) plane.
 \end{example}
 
 \subsection{Phase Space Trajectories}
@@ -290,12 +290,12 @@ The trajectories of all possible motions \(\pqty{q^a\pqty{t}, p_a\pqty{t}} \in \
 \begin{example}[Hamiltonian Flow for Simple Pendulum]
     For a simple pendulum of length \(l\) and mass \(m\), we have
     \begin{equation}
-        H = \frac{p_{\theta}^2}{2m} - m g l \cos \theta.
+        H = \frac{p_{\theta}^2}{2 m l^2} - m g l \cos \theta.
     \end{equation}
 
     Then Hamilton's equations give
     \begin{equation}
-        \pqty{\dot{\theta}, \dot{p}_{\theta}} = \pqty{\frac{p_{\theta}}{m}, - m g l \sin \theta},
+        \pqty{\dot{\theta}, \dot{p}_{\theta}} = \pqty{\frac{p_{\theta}}{m l^2}, - m g l \sin \theta},
     \end{equation}
     and in this case \(\phaseSpace = S^1 \times \RR\), which is really a cylinder.
 
@@ -309,7 +309,7 @@ The trajectories of all possible motions \(\pqty{q^a\pqty{t}, p_a\pqty{t}} \in \
     \label{fig:hamiltonian-flow-simple-pendulum}
 \end{figure}
 
-The Hamiltonian flow, also known as \term{phase space portraits}, tell us how our system evolves if it starts at any point \(\pqty{q_0, p_0} \in \phaseSpace\), but it does not tell us how rapidly the system evolves along the flow.
+The collection of Hamiltonian flow lines forms the \term{phase-space portrait}. It shows how the system evolves from any initial point \(\pqty{q_0, p_0} \in \phaseSpace\), but not how rapidly it moves along a flow line.
 
 \subsection{Poisson Brackets}
 
@@ -344,7 +344,7 @@ Some Poisson brackets are rather familiar. For example, we note
     \pb{q^b}{p_c} = \tensor{\kronecker}{^b_c}, \quad \pb{q^b}{q^c} = 0, \quad \pb{p_b}{p_c} = 0.
 \end{equation}
 
-The angular momentum (working in Cartesian coordinates on \(\RR^3\)) is given by \(\vb{L} = \vb{x} \cross \vb{p}\) has components \(L_i = \levicivita_{ijk} x^j p^k\). Then we have
+In Cartesian coordinates on \(\RR^3\), the angular momentum is \(\vb{L} = \vb{x} \cross \vb{p}\), with components \(L_i = \levicivita_{ijk} x^j p^k\). Then we have
 \begin{subequations}
     \begin{align}
          \pb{L_i}{x_m} &= \pb{\levicivita_{ijk} x_j p_k}{x_m} \\
@@ -405,7 +405,7 @@ We can write the equations of motion in terms of Poisson brackets as follows:
         \dot{p}_a = - \pdv{H}{q^a} &= \pb{p_a}{H},
     \end{align}
 \end{subequations}
-and more generally, fo any function \(f\pqty{q^a, p_a, t}\), its time dependence along the solution to equations of motion is given by
+and more generally, for any function \(f\pqty{q^a, p_a, t}\), its time dependence along a solution of Hamilton's equations is given by
 \begin{equation}
     \dv{f}{t} = \pb{f}{H} + \pdv{f}{t}.
 \end{equation}
@@ -468,10 +468,10 @@ Would other flow lines to be interesting to study? Of course, the answer is yes.
     \begin{align}
         g\pqty{q + a, p} &= g\pqty{q, p} + a^b \pdv{g}{q^b} \pqty{q, p} + \cdots \\
         &= g\pqty{q, p} - \pb{a^b p_b}{g} + \cdots \\
-        &= g\pqty{q, p} - \dvOp_{a^b p_b} g + \cdots
+        &= g\pqty{q, p} + \dvOp_{a^b p_b} g + \cdots
     \end{align}
 \end{subequations}
-so translations in some direction \(\hat{a}\) are generated by the Hamiltonian vector field associated to the function \(f = \hat{}a^b p_b\), the component of the momentum in the \(\hat{a}\) direction.
+so translations by \(a\) are generated by the Hamiltonian vector field associated to \(f = a^b p_b\), the corresponding component of momentum in the \(\hat{a}\) direction.
 
 \begin{figure}[ht!]
     \centering
@@ -482,7 +482,7 @@ so translations in some direction \(\hat{a}\) are generated by the Hamiltonian v
 
 In particular, if \(g\) is analytic, then its Taylor series converges, and we in fact
 \begin{equation}
-    g\pqty{q + a, p} = \exp\pqty{- \dvOp_{a^b p_b}} g\pqty{q, p} = g + \dvOp_{a^b p_b} g + \frac{1}{2} \dvOp_{a^b p_b}^2 g + \cdots.
+    g\pqty{q + a, p} = \exp\pqty{\dvOp_{a^b p_b}} g\pqty{q, p} = g + \dvOp_{a^b p_b} g + \frac{1}{2} \dvOp_{a^b p_b}^2 g + \cdots.
 \end{equation}
 
 Similarly, if we rotate our system through angle \(\var{\theta}\) around axis \(\vb{n}\), then to first order, we have \(\var{\theta} \ll 1\), and
@@ -546,7 +546,7 @@ where \(\dim \phaseSpace = 2n\), \(O\) is the \(n \times n\) zero matrix, and \(
 
 Note that \(\tens{\Omega} \transpose = - \tens{\Omega}\) so \(\tens{\Omega}\) is anti-symmetric, and \(\tens{\Omega}^2 = - I_{2n}\) so \(\tens{\Omega}\) is invertible.
 
-A general coordinate transformation \(y^A \mapsto Y^A\pqty{y, t}\) is called a \term{canonical} if it leaves all Poisson brackets invariant, i.e., if for all functions \(f\) and \(g\), we have
+A general coordinate transformation \(y^A \mapsto Y^A\pqty{y, t}\) is called \term{canonical} if it leaves all Poisson brackets invariant, i.e., if for all functions \(f\) and \(g\), we have
 \begin{equation}
     \pb{f}{g}_y = \pdv{f}{y^A} \Omega^{AB} \pdv{g}{y^B} = \pdv{f}{Y^C} \Omega^{CD} \pdv{g}{Y^D} = \pb{f}{g}_Y.
 \end{equation}
@@ -617,7 +617,7 @@ Mathematically, such transformations form a group known as the \term{symplectic 
     This is symmetric in \(a\) and \(b\), so \(\pb{P_a}{P_b} = 0\) as required. This transformation agrees with what we found in the Lagrangian formulation.
 \end{example}
 
-The reason our general canonical transformations can be useful is that they simplify Hamilton's equations. We can write Hamilton's equations as
+For a canonical transformation, Hamilton's equations keep their form and can be simplified by choosing suitable new coordinates. We can write Hamilton's equations as
 \begin{equation}
     \dot{y}^A = \Omega^{AB} \pdv{H}{y^B}.
 \end{equation}
@@ -742,7 +742,7 @@ Note that taking the commutator of two Hamiltonian vector fields gives
 \end{subequations}
 and since this is true for all functions \(h\), we have
 \begin{equation}
-    \comm{\dvOp_f}{\dvOp_g} = \dvOp_{\pb{f}{g}}.
+    \comm{\dvOp_f}{\dvOp_g} = -\dvOp_{\pb{f}{g}}.
 \end{equation}
 
 To use these to construct a canonical transform, we let
@@ -751,7 +751,7 @@ To use these to construct a canonical transform, we let
 \end{equation}
 where \(s\) is some real parameter. Then we have \(Y^A\pqty{y, 0} = y^A\), and we claim that for all \(s > 0\), the \(Y^A\pqty{y, s}\) define a single-parameter family of canonical transformations. To see this, note
 \begin{equation}
-    \pdv{y^A}{s} = - \sum_{n = 1}^{\infty} \frac{\pqty{-s}^{n - 1}}{\pqty{n - 1}!} \pqty{\dvOp_f}^n y^A = - \dvOp_f Y^A = \pb{f}{Y^A}.
+    \pdv{Y^A}{s} = - \sum_{n = 1}^{\infty} \frac{\pqty{-s}^{n - 1}}{\pqty{n - 1}!} \pqty{\dvOp_f}^n y^A = - \dvOp_f Y^A = \pb{f}{Y^A}.
 \end{equation}
 
 This is a first-order PDE in \(s\) with initial condition \(Y^A\pqty{y, 0} = y^A\), and we can regard \(Y^A\pqty{y, s} = \exp\pqty{-s \dvOp_f} \pqty{y^A}\) as its formal solution.
@@ -799,7 +799,7 @@ Consequently, for any smooth \(f\), the functions \(Y^A \pqty{y, s} = \exp \pqty
     \begin{equation}
         L = \frac{1}{2} \mu \dot{r}^2 + \frac{1}{2} \mu r^2 \dot{\theta}^2 - \frac{k}{2} \pqty{r - a}^2,
     \end{equation}
-    where \(r\) is the separation, and \(\mu = \flatfrac{m_1 m_2}{\pqty{m_1 + m_2}}\) is the reduced mas.
+    where \(r\) is the separation, and \(\mu = \flatfrac{m_1 m_2}{\pqty{m_1 + m_2}}\) is the reduced mass.
 
     Writing \(p = \mu \dot{r}\) and \(J = \pdv*{L}{\dot{\theta}} = \mu r^2 \dot{\theta}\), the Hamiltonian is
     \begin{equation}
@@ -877,7 +877,7 @@ Hamilton's equations follow from a principle of least action, and the action \(S
 This is the same as the Lagrangian before (undoing the Legendre transform), and is known as \term{Hamilton's action}.
 \begin{subequations}
     \begin{align}
-        \var{S_{\text{H}}} &= \int_{t_{\text{i}}}^{t_{\text{f}}} \pqty{\var{p_a} \dot{q}^a - \dot{p}_a \var{q^a} - \pdv{H}{q^a} \var{q^a} - \pdv{H}{p_a} \pdv{p_a} \dd{t}} + \rightbar{p_a \var{q^a}}_{t_{\text{i}}}^{t_{\text{f}}} \\
+        \var{S_{\text{H}}} &= \int_{t_{\text{i}}}^{t_{\text{f}}} \pqty{\var{p_a} \dot{q}^a - \dot{p}_a \var{q^a} - \pdv{H}{q^a} \var{q^a} - \pdv{H}{p_a} \var{p_a}} \dd{t} + \rightbar{p_a \var{q^a}}_{t_{\text{i}}}^{t_{\text{f}}} \\
         &= \int_{t_{\text{i}}}^{t_{\text{f}}} \bqty{\pqty{\dot{q}^a - \pdv{H}{p_a}} \var{p_a} - \pqty{\dot{p}_a + \pdv{H}{q^a}} \var{q^a}} \dd{t} + \rightbar{p_a \var{q^a}}_{t_{\text{i}}}^{t_{\text{f}}}.
     \end{align}
 \end{subequations}
@@ -924,7 +924,7 @@ Also, we have
 \end{equation}
 since \(F = F\pqty{q, Q, t}\). Gathering terms, we have
 \begin{equation}
-    p_A = \pdv{F}{q_a}, \quad p_A = - \pdv{F}{Q^a}, \quad \tilde{H} = H + \pdv{F}{t}.
+    p_a = \pdv{F}{q^a}, \quad P_a = - \pdv{F}{Q^a}, \quad \tilde{H} = H + \pdv{F}{t}.
 \end{equation}
 
 These relations ensure that the modified action \(\tilde{S}_{\text{H}}\) is extremised when \(\var{q^a}\pqty{t_i} = \var{q^a}\pqty{t_f} = 0\). \(F\pqty{q, Q, t}\) is called a \term{generating function of the first kind}. It determines our coordinate transformations by
@@ -936,7 +936,7 @@ and we may differentiate to get
     P_a = - \pdv{F}{Q^a} \pqty{q, Q, t}
 \end{equation}
 
-We amy check this transformation is canonical. Computing the Poisson bracket
+We may check that this transformation is canonical. Computing the Poisson bracket
 \begin{equation}
     \pb{Q^a}{P_b} = \pdv{Q^a}{q^c} \pdv{P_b}{p_c} - \pdv{Q^a}{p_c} \pdv{P_b}{q^c},
 \end{equation}
@@ -971,7 +971,7 @@ For example, if we pick \(F = q Q\), our relations then say
 \end{equation}
 so we have \(\pqty{q, p} \mapsto \pqty{-P, Q}\), and the role of the coordinate and momentum has switched! This is a canonical transformation.
 
-\paragraph{Summary of Geneating Functions of the First Kind} A generating function of the first kind is \(F_1 \pqty{q, Q, t}\), and it defines a canonical transformation by
+\paragraph{Summary of Generating Functions of the First Kind} A generating function of the first kind is \(F_1 \pqty{q, Q, t}\), and it defines a canonical transformation by
 \begin{subequations}
     \begin{align}
         \dd{F_1} \pqty{q, Q, t} &= \pdv{F_1}{q^a} \dd{q^a} + \pdv{F_1}{Q^a} \dd{Q^a} + \pdv{F_1}{t} \dd{t} \\
@@ -985,7 +985,7 @@ so we have \(\pqty{q, p} \mapsto \pqty{-P, Q}\), and the role of the coordinate 
 
 \paragraph{Generating Functions of Other Kinds} We can also define \term{generating functions of the second, third, and fourth kinds}, which are \(F_2 \pqty{q, P, t}\), \(F_3 \pqty{p, Q, t}\), and \(F_4 \pqty{p, P, t}\) respectively. These may be obtained as follows. For example, for a generating function \(F_2 \pqty{q, P, t}\), add \(\dd{\pqty{P_a Q^a}}\) to both sides of the generating function of the first kind to obtain
 \begin{equation}
-    \dd{\pqty{F_1 + P_a Q^a}} = p_a \dv{q^a} + Q^a \dv{P_a} + \pqty{H - \tilde{H}} \dd{t},
+    \dd{\pqty{F_1 + P_a Q^a}} = p_a \dd{q^a} + Q^a \dd{P_a} + \pqty{\tilde{H} - H} \dd{t},
 \end{equation}
 but since we know \(P_a = - \pdv{F_1}{Q^a}\), we have \(F_2 \pqty{q, P, t} = F_1 \pqty{q, Q, t} + P_a Q^a\) is essentially the Legendre transform of \(F_1\) with respect to \(Q \to P\), and we obtain
 \begin{equation}
@@ -1002,7 +1002,7 @@ The functions \(F_3\) and \(F_4\) may be obtained similarly.
 \end{figure}
 
 \begin{example}
-    Consider motion in one dimension with Hamiltonian
+    Consider motion in one dimension with \(\lambda > 0\) and Hamiltonian
     \begin{equation}
         H\pqty{q, p} = \frac{p^2}{2m} + \frac{1}{2} m \omega^2 q^2 + \frac{\lambda}{2 m q^2}.
     \end{equation}
@@ -1016,7 +1016,7 @@ The functions \(F_3\) and \(F_4\) may be obtained similarly.
     \end{subequations}
     which is tricky to solve. Instead, we try resolving this using a generating function \(F_2 \pqty{q, P}\). We seek coordinates \(\pqty{Q, P}\) such that \(\tilde{H}\pqty{Q, P} = \omega P\). If this is so, then since \(p = \pdv*{F_2}{q}\), we would have
     \begin{equation}
-        H\pqty{q, p} = \frac{1}{2} \pqty{\pdv{F_1}{q}}^2 + \frac{1}{2} m \omega^2 q^2 + \frac{\lambda}{2 m q^2} = \omega P,
+        H\pqty{q, p} = \frac{1}{2m} \pqty{\pdv{F_2}{q}}^2 + \frac{1}{2} m \omega^2 q^2 + \frac{\lambda}{2 m q^2} = \omega P,
     \end{equation}
     and hence
     \begin{equation}
@@ -1028,7 +1028,7 @@ The functions \(F_3\) and \(F_4\) may be obtained similarly.
         \begin{align}
             Q &= \pdv{F_2}{P} \\
             &= \pdv{P} \pqty{\int \pdv{F_2}{q} \dd{q}} \\
-            &= \int \frac{m \omega q \dd{q}}{\sqrt{2 m \omega P q^2 - m^2 \omega^4 q^4 - \lambda}}.
+            &= \int \frac{m \omega q \dd{q}}{\sqrt{2 m \omega P q^2 - m^2 \omega^2 q^4 - \lambda}}.
         \end{align}
     \end{subequations}
 
@@ -1053,7 +1053,7 @@ The functions \(F_3\) and \(F_4\) may be obtained similarly.
     \end{equation}
     so
     \begin{equation}
-        q\pqty{t} = \sqrt{\frac{E}{m \omega^2} + \sqrt{\frac{E^2}{m^2 \omega^4} - \frac{\lambda}{m \omega^2}} \sin\pqty{2 \omega \pqty{t - t_0}}}.
+        q\pqty{t} = \sqrt{\frac{E}{m \omega^2} + \sqrt{\frac{E^2}{m^2 \omega^4} - \frac{\lambda}{m^2 \omega^2}} \sin\pqty{2 \omega \pqty{t - t_0}}}.
     \end{equation}
 
     We observe the following physical features of motion.
@@ -1071,7 +1071,7 @@ The functions \(F_3\) and \(F_4\) may be obtained similarly.
 
 \subsection{Motion of Point-Like Vortices}
 
-An incompressible, inviscid fluid in two dimension is described by a time-dependent velocity field \(\vb{u} \pqty{x, y, t} = \pqty{u_x, u_y}\), obeying Euler's equations
+An incompressible, inviscid fluid in two dimensions is described by a time-dependent velocity field \(\vb{u} \pqty{x, y, t} = \pqty{u_x, u_y}\), obeying Euler's equations
 \begin{equation}
     \pdv{\vb{u}}{t} + \pqty{\vb{u} \vdot \grad} \vb{u} = - \grad p \qand \div{\vb{u}} = 0,
 \end{equation}
@@ -1115,7 +1115,7 @@ We may describe this as a Hamiltonian system with
 \begin{equation}
     H\pqty{x_i, y_i} = - \sum_{i < j} \gamma_i \gamma_j \log \abs{\vb{x}_i - \vb{x}_j},
 \end{equation}
-using Poisson brackets \(\pb{x_i, y_j} = \flatfrac{\kronecker_{ij}}{\gamma_i}\), and \(\pb{x_i}{x_j} = \pb{y_i}{y_j} = 0\). Indeed, we gave
+using Poisson brackets \(\pb{x_i}{y_j} = \flatfrac{\kronecker_{ij}}{\gamma_i}\), and \(\pb{x_i}{x_j} = \pb{y_i}{y_j} = 0\). Indeed, we get
 \begin{equation}
     \dot{x}_i = \pb{x_i}{H} = \frac{1}{\gamma_i} \pdv{H}{y_i} = - \sum_{j \neq i} \frac{\gamma_j \pqty{y_i - y_j}}{\abs{\vb{x}_i - \vb{x}_j}^2} \qand \dot{y}_i = \pb{y_i}{H} = - \frac{1}{\gamma_i} \pdv{H}{x_i} = \sum_{j \neq i} \frac{\gamma_j \pqty{x_i - x_j}}{\abs{\vb{x}_i - \vb{x}_j}^2}.
 \end{equation}
@@ -1124,11 +1124,11 @@ One can check that the \term{centre of vorticity}
 \begin{equation}
     \vb{X} = \frac{\sum_{i = 1}^{n} \gamma_i \vb{x}_i}{\sum_{i = 1}^{n} \gamma_i}
 \end{equation}
-is constant, since \(\pb{\vb{X}}{H} = \vb{0}\) (like conservation of momentum), and the \term{angular inpulse}
+is constant, since \(\pb{\vb{X}}{H} = \vb{0}\) (like conservation of momentum). The \term{angular impulse}
 \begin{equation}
-    I = - \frac{1}{2} \sum_{i = 1}^{n} \gamma_i \pqty{x_i^2 + y_i^2}
+    I = \frac{1}{2} \sum_{i = 1}^{n} \gamma_i \pqty{x_i^2 + y_i^2}
 \end{equation}
-is also constant and generates overall rotations. with \(\pb{I}{x_i} = - y_i\) and \(\pb{I}{y_i} = x_i\). The Hamiltonian is also invariant under rotations, so \(\pb{H}{I} = 0\).
+is also constant and generates overall rotations, with \(\pb{I}{x_i} = -y_i\) and \(\pb{I}{y_i} = x_i\). The Hamiltonian is invariant under rotations, so \(\pb{H}{I} = 0\).
 
 \subsection{Liouville's Theorem}
 
@@ -1161,7 +1161,7 @@ If this map is canonical, then we know \(\tens{J} \tens{\Omega} \tens{J}\transpo
 
 In particular, we know that time evolution
 \begin{equation}
-    \pqty{q^a, p_b} = \pqty{q^a \pqty{0}, p_b \pqty{0}} \quad \mapsto \quad \pqty{Q^a, P_N} = \pqty{q^a \pqty{t}, p_b \pqty{t}},
+    \pqty{q^a, p_b} = \pqty{q^a \pqty{0}, p_b \pqty{0}} \quad \mapsto \quad \pqty{Q^a, P_b} = \pqty{q^a \pqty{t}, p_b \pqty{t}},
 \end{equation}
 is determined by the flow along the Hamiltonian vector field, \(\dvOp_H = - \pb{H}{\cdot}\), and hence is a canonical transformation.
 
@@ -1205,7 +1205,7 @@ If our ensemble is in equilibrium, then there is no explicit time dependence \(\
         H = \frac{\vb{p}^2}{2m} + m g z.
     \end{equation}
 
-    The \term{conditional velocity distirbution} is given by the \term{Maxwell--Boltzmann distribution}
+    The \term{conditional velocity distribution} is given by the \term{Maxwell--Boltzmann distribution}
     \begin{equation}
         f\pqty{\Conditional{\vb{p}}{z}} = \frac{\rho\pqty{\vb{q}, \vb{p}}}{\iiint \dd[3]{\vb{p}'} \rho\pqty{\vb{q}, \vb{p}'}}
     \end{equation}
@@ -1270,7 +1270,7 @@ If this is possible (very often it is not), we say that the system is \term{inte
 \begin{remark}
     In terms of action-angle variables, we have
     \begin{equation}
-        \dot{I}_n = - \pdv{\tilde{H}}{\theta^b} = 0,
+        \dot{I}_b = - \pdv{\tilde{H}}{\theta^b} = 0,
     \end{equation}
     so \(I_b\) are constant, and
     \begin{equation}
@@ -1309,7 +1309,7 @@ If this is possible (very often it is not), we say that the system is \term{inte
     Suppose we have the potential in \autoref{fig:potential-action-angle-variables}, such that orbits are confined to the region \(q \in \ccintv{q_-}{q_+}\) for some \(q_{\pm}\), and we will have phase space trajectories that are closed loops, as shown in \autoref{fig:phase-space-trajectory-original-variables}. But then in action-angle variables, the trajectory will simply look like horizontal straight lines. So the action-angle variables ``straighten out'' the phase space trajectories, as shown in \autoref{fig:phase-space-trajectory-action-angle-variables}.
 \end{example}
 
-If \(\dim \pqty{\phaseSpace} = 2n\), the orbits lie on surfaces on constant \(I_b\), which have topology of an \(n\)-dimensional torus denoted \(\torus^n = \sphere^1 \times \cdots \times \sphere^1\).
+If \(\dim \pqty{\phaseSpace} = 2n\), the orbits lie on surfaces of constant \(I_b\), which have the topology of an \(n\)-dimensional torus denoted \(\torus^n = \sphere^1 \times \cdots \times \sphere^1\).
 
 \term{Liouville's theorem of integrable systems} says that if our system has \(n\) algebraically independent conserved quantities \(I_b\) which obey the Poisson brackets relations that \(\pb{I_a}{I_b} = 0\) (i.e., they are \term{in involution}), then the system is integrable. The proof of this will be left to \textit{II Integrable Systems}.
 
@@ -1367,7 +1367,7 @@ which vanishes since \(E = V\pqty{q_-}\) at the endpoint. A similar argument hol
 
 In \(d > 1\), not every bounded Hamiltonian system is integrable. It remains more of a matter of ``art'' rather than ``science'' to determine whether a system is integrable or not. In general, however, if our system is integrable, then the action variables satisfy
 \begin{equation}
-    I_n = \frac{1}{2\pi} \oint_{\gamma_b} p_a \dd{q^a},
+    I_b = \frac{1}{2\pi} \oint_{\gamma_b} p_a \dd{q^a},
 \end{equation}
 where \(\gamma_b\) is a cycle of the torus \(\torus^n\), and we have
 \begin{equation}
@@ -1397,7 +1397,7 @@ where \(\gamma_b\) is a cycle of the torus \(\torus^n\), and we have
             I_r &= \frac{1}{2\pi} \oint p_r \dd{r} \\
             &= \frac{1}{2\pi} 2 \int_{r_{\text{min}}}^{r_{\text{max}}} p_r \dd{r_r} \\
             &= \frac{1}{\pi} \int_{r_{\text{min}}}^{r_{\text{max}}} \sqrt{2m \pqty{E + \frac{k}{r}} - \frac{I_\phi^2}{r^2}} \dd{r} \\
-            &= \frac{1}{\pi} \int_{r_{\text{min}}}^{r_{\text{max}}} \sqrt{\pqty{1 - \frac{r_{\text{min}}}{r}} \pqty{\frac{r_{\text{max}}}{r} - 1}},
+            &= \frac{\sqrt{2m\abs{E}}}{\pi} \int_{r_{\text{min}}}^{r_{\text{max}}} \sqrt{\pqty{1 - \frac{r_{\text{min}}}{r}} \pqty{\frac{r_{\text{max}}}{r} - 1}} \dd{r},
         \end{align}
     \end{subequations}
     where

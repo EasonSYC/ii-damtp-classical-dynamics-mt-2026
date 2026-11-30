@@ -10,7 +10,7 @@ where \(L\) is the \term{Lagrangian} of the system. Typically, the Lagrangian is
     L = T - V = \sum_{i = 1}^{n} \frac{1}{2} m_i \dot{\vb{x}}_i^2 - V\pqty{\set{\vb{x}_j}_{j = 1}^{n}, t}.
 \end{equation}
 
-The \term{principle of least action} says if we consider all possible (smooth) paths (as in \autoref{fig:possible-paths}) with fixed endpoints \(\vb{x}_i \pqty{t_0}\) and \(\vb{x}_i \pqty{t_1}\), the true motion corresponds to the path that extremises the action \(S \bqty{\vb{x}_i}\),.
+The \term{principle of least action} says that, among all possible smooth paths (as in \autoref{fig:possible-paths}) with fixed endpoints \(\vb{x}_i \pqty{t_0}\) and \(\vb{x}_i \pqty{t_1}\), the true motion is a stationary point of the action \(S \bqty{\vb{x}_i}\).
 
 \begin{figure}[ht!]
     \centering
@@ -27,13 +27,13 @@ with \(\var{\vb{x}_i} \pqty{t_0} = \var{\vb{x}_i} \pqty{t_1} = 0\). Then, we hav
 \begin{subequations}
     \begin{align}
         \var{S} &= S \bqty{\vb{x}_i + \var{\vb{x}_i}} - S \bqty{\vb{x}_i} \\
-        &= \sum_{i = 1}^{n} \int_{t_0}^{t_1} \pqty{m \dot{\vb{x}}_i \vdot \var{\dot{\vb{x}}_i} -  \var{\vb{x}_i} \vdot \pdv{V}{\vb{x}_i}} \dd{t} + \bigO\pqty{\var{\vb{x}_i}^2} \\
-        &= - \sum_{i = 1}^{n} \int_{t_0}^{t_1}\pqty{m_i \ddot{\vb{x}}_i + \pdv{V}{\vb{x}_i}} \vdot \var{\vb{x}_i} \dd{t} + \rightbar{\sum_{i = 1}^{n} m_i \vb{x}_i \vdot \var{\vb{x}_i}}_{t_0}^{t_1} +\bigO\pqty{\var{\vb{x}_i}^2} \\
-        &= - \sum_{i = 1}^{n} \int_{t_0}^{t_1}\pqty{m_i \ddot{\vb{x}}_i + \pdv{V}{\vb{x}_i}} \vdot \var{\vb{x}_i} \dd{t} + +\bigO\pqty{\var{\vb{x}_i}^2}.
+        &= \sum_{i = 1}^{n} \int_{t_0}^{t_1} \pqty{m_i \dot{\vb{x}}_i \vdot \var{\dot{\vb{x}}_i} - \var{\vb{x}}_i \vdot \pdv{V}{\vb{x}_i}} \dd{t} + \bigO\pqty{\var{\vb{x}}^2} \\
+        &= - \sum_{i = 1}^{n} \int_{t_0}^{t_1}\pqty{m_i \ddot{\vb{x}}_i + \pdv{V}{\vb{x}_i}} \vdot \var{\vb{x}}_i \dd{t} + \rightbar{\sum_{i = 1}^{n} m_i \dot{\vb{x}}_i \vdot \var{\vb{x}}_i}_{t_0}^{t_1} + \bigO\pqty{\var{\vb{x}}^2} \\
+        &= - \sum_{i = 1}^{n} \int_{t_0}^{t_1}\pqty{m_i \ddot{\vb{x}}_i + \pdv{V}{\vb{x}_i}} \vdot \var{\vb{x}}_i \dd{t} + \bigO\pqty{\var{\vb{x}}^2}.
     \end{align}
 \end{subequations}
 
-For an extremum, we need \(\var{S} = 0\) for any such \(\var{\vb{x}_i}\pqty{t}\), which implies that \(m \ddot{\vb{x}}_i = - \pdv{V}{\vb{x}_i}\), reducing to Newton's second law.
+For an extremum, we need \(\var{S} = 0\) for any such \(\var{\vb{x}_i}\pqty{t}\), which implies that \(m_i \ddot{\vb{x}}_i = - \pdv{V}{\vb{x}_i}\), reducing to Newton's second law.
 
 We could not worry about \(L = T - V\) for now (just consider a general Lagrangian), and we consider a variation of \(\vb{x} \mapsto \vb{x} + \var{\vb{x}}\) and \(\dot{\vb{x}} \mapsto \dot{\vb{x}} + \var{\dot{\vb{x}}}\), giving
 \begin{subequations}
@@ -69,7 +69,7 @@ For an extremum, we need \(\var{S} = 0\) for any such \(\var{\vb{x}}\), which le
             \label{fig:simple-harmonic-oscillator}
         \end{figure}
 
-        \item The true motion extremises the option, but does not necessarily \emph{minimise} it. In particular, it could be a saddle point. Consider a one-dimensional simple harmonic oscillator as given in \autoref{fig:simple-harmonic-oscillator}. The Lagrangian in this case is given by
+        \item The true motion extremises the action, but does not necessarily \emph{minimise} it. In particular, it could be a saddle point. Consider a one-dimensional simple harmonic oscillator as given in \autoref{fig:simple-harmonic-oscillator}. The Lagrangian in this case is given by
         \begin{equation}
             L = \frac{1}{2} m \dot{x}^2 - \frac{1}{2} m \omega^2 x^2.
         \end{equation}
@@ -96,7 +96,7 @@ For an extremum, we need \(\var{S} = 0\) for any such \(\var{\vb{x}}\), which le
         \end{subequations}
         which could be any real number, depending on the value of \(\omega\) and \(t_1 - t_0\). This concludes that \(x_b \pqty{t} = 0\) was not a minimum, but rather a saddle point.
 
-        \item When we solving for Newton's Second Law, we usually specify the initial location \(\vb{x} \pqty{0}\) and \(\dot{\vb{x}} \pqty{0}\), whereas in obtaining the Euler--Lagrange equations, we instead specified an initial location \(\vb{x} \pqty{0}\) and a final location \(\vb{x} \pqty{t_{\text{f}}}\). This does \emph{not} always give a unique solution. For example, if we recall from \textit{IB Variational Principles} about geodesics on a sphere being great circles, when we specify two points which are directly opposite each other on a sphere, there are infinitely many great circles connecting them, as shown in \autoref{fig:geodesics-on-sphere}.
+        \item When solving Newton's second law, we usually specify the initial position \(\vb{x} \pqty{0}\) and velocity \(\dot{\vb{x}} \pqty{0}\), whereas the variational problem specifies the initial and final positions \(\vb{x} \pqty{0}\) and \(\vb{x} \pqty{t_{\text{f}}}\). This boundary-value problem does \emph{not} always have a unique solution. For example, recall from \textit{IB Variational Principles} that geodesics on a sphere are great circles, and antipodal points are joined by infinitely many great circles, as shown in \autoref{fig:geodesics-on-sphere}.
         
         \begin{figure}[ht!]
             \centering
@@ -111,7 +111,7 @@ For an extremum, we need \(\var{S} = 0\) for any such \(\var{\vb{x}}\), which le
         \begin{equation}
             \bra{\vb{x}_1, t_1} \ket{\vb{x}_0, t_0} = \int \mathcal{D}\vb{x} \exp\pqty{\frac{i}{\hbar} S\bqty{\vb{x}}}
         \end{equation}
-        weighted by the action \(S\). Since \(\hbar \ll 1\) is very small, the path integral is dominated by the classical path that extremises the action, and in the limit \(\hbar \to 0\) is exactly what we have derived here.
+        weighted by the action \(S\). In the \(\hbar \ll 1\) limit, contributions from paths near stationary points of the action dominate by the classical path that extremises the action; the classical equations arise as \(\hbar \to 0\).
     \end{enumerate}
 \end{remarks}
 
@@ -161,7 +161,7 @@ Now, consider using \(\tilde{L}\) and writing the Euler--Lagrange equations from
 \begin{subequations}
     \begin{align}
         0 &= \dv{t} \pqty{\pdv{\tilde{L}}{\dot{q}^a}} - \pdv{\tilde{L}}{q^a} \\
-        &= \dv{T} \pdv{L\pqty{x\pqty{q, t}, \dot{x}\pqty{q, \dot{q}, t}, t}}{\dot{q}^a} - \pdv{L\pqty{x\pqty{q, t}, \dot{x}\pqty{q, \dot{q}, t}, t}}{q^a} \\
+        &= \dv{t} \pdv{L\pqty{x\pqty{q, t}, \dot{x}\pqty{q, \dot{q}, t}, t}}{\dot{q}^a} - \pdv{L\pqty{x\pqty{q, t}, \dot{x}\pqty{q, \dot{q}, t}, t}}{q^a} \\
         &= \dv{t} \pqty{\pdv{L}{\dot{x}^b} \pdv{\dot{x}^b}{\dot{q}^a}} - \pqty{\pdv{L}{x^b} \pdv{x^b}{q^a} + \pdv{L}{\dot{x}^b} \pdv{\dot{x}^b}{q^a}} \\
         &= \bqty{\dv{t} \pqty{\pdv{L}{\dot{x}^b}} - \pdv{L}{x^b}} \pdv{x^b}{q^a} + \pdv{L}{\dot{x}^b} \pqty{\dv{t} \pqty{\pdv{x^b}{q^a}} - \pdv{\dot{x}^b}{q^a}} && \text{by \eqref{eq:xdot-qdot-partial}} \\
         &= \bqty{\dv{t} \pqty{\pdv{L}{\dot{x}^b}} - \pdv{L}{x^b}} \pdv{x^b}{q^a}. && \text{by \eqref{eq:xdot-q-partial-x-q-partial-time-equality}}
@@ -197,7 +197,7 @@ which is the \term{generalised momentum} by analogy.
     Hence, the Euler--Lagrange equations for \(\tilde{L}\) are given by
     \begin{subequations}
         \begin{align}
-            0 &= \dv{t} \pqty{\pdv{\tilde{L}\pqty{\dot{\vb{r}}'}}} - \pdv{L}{\vb{r}'} \\
+            0 &= \dv{t} \pqty{\pdv{\tilde{L}}{\dot{\vb{r}}'}} - \pdv{\tilde{L}}{\vb{r}'} \\
             &= \dv{t} \pqty{m \pqty{\dot{\vb{r}}' + \vb*{\omega} \cross \vb{r}'}} - m \pqty{\dot{\vb{r}}' + \vb*{\omega} \cross \vb{r}'} \cross \vb*{\omega},
         \end{align}
     \end{subequations}
@@ -205,14 +205,15 @@ which is the \term{generalised momentum} by analogy.
     \begin{equation}
         \ddot{\vb{r}}' + 2 \vb*{\omega} \cross \dot{\vb{r}}' + \dot{\vb*{\omega}} \cross \vb{r}' + \vb*{\omega} \cross \pqty{\vb*{\omega} \cross \vb{r}'} = 0
     \end{equation}
-    which recovers the \term{Coriolis force} \(2 m \vb*{\omega} \cross \dot{\vb{r}}'\), the \term{Euler force} \(m \dot{\vb*{\omega}} \cross \vb{r}'\), and the \term{centrifugal force} \(m \vb*{\omega} \cross \pqty{\vb*{\omega} \cross \vb{r}'}\) from \textit{IA Dynamics and Relativity}.
+
+    The corresponding inertial forces in the rotating frame are the \term{Coriolis force} \(-2 m \vb*{\omega} \cross \dot{\vb{r}}'\), the \term{Euler force} \(-m \dot{\vb*{\omega}} \cross \vb{r}'\), and the \term{centrifugal force} \(-m \vb*{\omega} \cross \pqty{\vb*{\omega} \cross \vb{r}'}\), as in \textit{IA Dynamics and Relativity}.
 \end{example}
 
 \subsection{Constraints and Lagrange Multipliers}
 
 Suppose a system of \(n\) particles in \(\RR^3\) has degrees of freedom \(x^a \pqty{t}\) which are subject to constraints of the form
 \begin{equation}
-    f_A \pqty{x^a\pqty{t}, t} = 0, \quad A = 1, 2, \ldots, m.
+    f_A \pqty{x^a\pqty{t}, t} = 0, \quad A = 1, 2, \ldots, k.
 \end{equation}
 
 Such conditions where the constraints are equalities, and which satisfy
@@ -225,13 +226,13 @@ The special case where the constraints have no explicit time dependence, i.e.,
 \begin{equation}
     \pdv*{f_A}{t} = 0
 \end{equation}
-is called a \term{scleronomous} constraint, and otherwise   is called a \term{rheonomic} constraint.
+is called a \term{scleronomous} constraint, and otherwise is called a \term{rheonomic} constraint.
 
 We may enforce these constraints using \term{Lagrange multipliers}. We set
 \begin{equation}
     L'\pqty{x^a, \dot{x}^a, \lambda^A, t} = L\pqty{x^a, \dot{x}^a, t} + \sum_{A = 1}^{k}\lambda^A \pqty{t} f_A \pqty{x^a, t}
 \end{equation}
-where \(L\) is the original Lagrangian for \emph{unconstrained} motion, and \(\lambda^A \pqty{t}\) are the Lagrange multipliers. Such Lagrange multipliers should be time-dependent, since we want the constraints to hold at \emph{all} times, rather than simply holding \emph{on average}.
+where \(L\) is the original Lagrangian for \emph{unconstrained} motion, and \(\lambda^A \pqty{t}\) are the Lagrange multipliers. They may depend on time so that the constraints are enforced throughout the motion.
 
 We treat the set of Lagrange multipliers \(\set{\lambda^A \pqty{t}}\) as the new coordinates for the system. The Euler--Lagrange equations for \(L'\) give
 \begin{equation}
@@ -275,7 +276,7 @@ is normal to the constraint surface, and in a way, a force that we would have to
 \end{figure}
 
 \begin{example}
-    Consider a mass on a rod of fixed length \(l\) divided at one end and swinging under gravity, as demonstrated in \autoref{fig:constraint-motion-of-pendulum}, with the constrained Lagrangian therefore given by
+    Consider a mass attached to a rod of fixed length \(l\), pivoted at one end and swinging under gravity, as demonstrated in \autoref{fig:constraint-motion-of-pendulum}. The constrained Lagrangian is
     \begin{equation}
         L' = \frac{1}{2} m \pqty{\dot{x}^2 + \dot{y}^2} - m g y + \lambda \pqty{x^2 + y^2 - l^2}.
     \end{equation}
@@ -284,14 +285,14 @@ is normal to the constraint surface, and in a way, a force that we would have to
     \begin{subequations}
         \begin{align}
             m \ddot{x} &= 2 \lambda x \\
-            m \ddot{y} &= - mg 2 \lambda y \\
+            m \ddot{y} &= - mg + 2 \lambda y \\
             l^2 &= x^2 + y^2 
         \end{align}
     \end{subequations}
     and in this case, the constrained force is \(2 \lambda \pqty{x, y}\transpose\), where we identify \(\lambda \sim T\) is the tension in the rod.
 \end{example}
 
-It is often very useful to solve the constraints before computing the Euler--Lagrange equations. For example, suppose we have a system of coordinates \(q^b\), such that \(q^b\) for \(b = 1, 2, \ldots, 3b - k\) are coordinates along the constraint surface, while the remaining coordinates
+It is often very useful to solve the constraints before computing the Euler--Lagrange equations. For example, suppose we have a system of coordinates \(q^b\), such that \(q^b\) for \(b = 1, 2, \ldots, 3n - k\) are coordinates along the constraint surface, while the remaining coordinates
 \begin{equation}
     q^{3n - k + A} = f_A
 \end{equation}
@@ -304,7 +305,7 @@ Imposing the constraint amounts to setting \(q^{3n - k + A} = 0\) for \(A = 1, 2
 \begin{equation}
     \dv{t} \pqty{\pdv{\tilde{L}}{\dot{q}^b}} - \pdv{\tilde{L}}{q^b} = \sum_{A = 1}^{k} \lambda^A \pqty{t} \pdv{q^{3n - k + A}}{q^b} = 0
 \end{equation}
-for \(b = 1, 2, \ldots, 3n - k\), and the coordinates along the constraint surface are free of the Lagrange multipliers, which is identical to simply the free, unconstrained motion in the first place.
+for \(b = 1, 2, \ldots, 3n - k\), and the coordinates along the constraint surface are free of the Lagrange multipliers, which are the Euler--Lagrange equations obtained by restricting the Lagrangian to the constraint surface.
 
 Which of the two strategies above is simpler depends on the problem.
 
@@ -403,7 +404,7 @@ for some function \(f\pqty{q, \dot{q}, t}\).
     \end{enumerate}
 \end{remarks}
 
-\term{Noether's Theorem} states that if se have a continuous symmetry \(q^a \mapsto q^a + \epsilon \eta^a + \cdots\) of \(L\). Then the quantity given by
+\term{Noether's Theorem} states that if we have a continuous symmetry \(q^a \mapsto q^a + \epsilon \eta^a + \cdots\) of \(L\), then the quantity given by
 \begin{equation}
     F\pqty{q, \dot{q}, t} = \eta^a \pdv{L}{\dot{q}^a} - f
 \end{equation}
@@ -413,7 +414,7 @@ is conserved, whenever the Euler--Lagrange equations hold.
     We have
     \begin{subequations}
         \begin{align}
-            \rightbar{\pdv{t} L\pqty{q + \epsilon \eta, \dot{q} + \epsilon \dot{\eta}, t}}_{\epsilon = 0} &= \pdv{L}{q^a} \eta^a + \pdv{L}{\dot{q}^a} \dot{\eta}^a \\
+            \rightbar{\pdv{\epsilon} L\pqty{q + \epsilon \eta, \dot{q} + \epsilon \dot{\eta}, t}}_{\epsilon = 0} &= \pdv{L}{q^a} \eta^a + \pdv{L}{\dot{q}^a} \dot{\eta}^a \\
             &= \dv{t} \pqty{\pdv{L}{\dot{q}^a}} \eta^a + \pdv{L}{\dot{q}^a} \dot{\eta}^a \\
             &= \dv{t} \pqty{\pdv{L}{\dot{q}^a} \eta^a}.
         \end{align}
@@ -428,7 +429,7 @@ is conserved, whenever the Euler--Lagrange equations hold.
 \begin{example}[Conservation of Momentum and Angular Momentum]
     Consider an \(n\)-particle system, with
     \begin{equation}
-        L = \sum_{i = 1}^{n} \frac{1}{2} m_i \dot{\vb{x}}_i^2 - V\pqty{\abs{\vb{x}_i - \vb{x}_j}}.
+        L = \sum_{i = 1}^{n} \frac{1}{2} m_i \dot{\vb{x}}_i^2 - \sum_{i < j} V_{ij}\pqty{\abs{\vb{x}_i - \vb{x}_j}}.
     \end{equation}
 
     Under the deformation \(\vb{x}_i \pqty{t} \mapsto \vb{x}_i \pqty{t} + \epsilon \vb{a}\) for a constant \(\vb{a}\), we have simply \(\rightbar{\pdv*{L}{\epsilon}}_{\epsilon = 0} = 0\), so \(f = 0\). Then, by Noether's Theorem, we have a conserved quantity
@@ -456,7 +457,7 @@ In general, if the Lagrangian is independent for some (generalised) coordinates 
 \begin{example}[Conservation of Energy]
     Suppose our Lagrangian has no explicit time dependence, i.e., \(\pdv*{L}{t} = 0\). Then we can translate \(t \mapsto t + \epsilon\), and
     \begin{equation}
-        L\pqty{q^a \pqty{t + \epsilon}, \dot{q}^a \pqty{t + \epsilon}} = L\pqty{q^a\pqty{t} + \epsilon \dot{q}^a \pqty{t}, \dot{q}^a\pqty{t} + \epsilon \ddot{a}^a \pqty{t}} + \bigO\pqty{\epsilon^2},
+        L\pqty{q^a \pqty{t + \epsilon}, \dot{q}^a \pqty{t + \epsilon}} = L\pqty{q^a\pqty{t} + \epsilon \dot{q}^a \pqty{t}, \dot{q}^a\pqty{t} + \epsilon \ddot{q}^a \pqty{t}} + \bigO\pqty{\epsilon^2},
     \end{equation}
     and hence
     \begin{equation}
@@ -520,7 +521,7 @@ The relation between symmetries of Lagrangian and conserved quantities was one o
     \end{subequations}
     and hence
     \begin{equation}
-        0 = m l \cos \theta \ddot{x} + m l \dot{\theta}^2 + m g l \sin \theta.
+        0 = \cos \theta \ddot{X} + l \ddot{\theta} + g \sin \theta.
     \end{equation}
 
     Since \(p_X\) is constant, by differentiating with respect to time, we have
@@ -539,13 +540,13 @@ The relation between symmetries of Lagrangian and conserved quantities was one o
     \end{equation}
     is constant, and using the conserved momentum \(p_X\), this becomes
     \begin{equation}
-        E = \frac{p_M^2}{2 \pqty{M + m}} + \frac{m l^2}{2 \pqty{M + m}} \pqty{M + m \sin^2 \theta} \dot{\theta}^2 - m g l \cos \theta
+        E = \frac{p_X^2}{2 \pqty{M + m}} + \frac{m l^2}{2 \pqty{M + m}} \pqty{M + m \sin^2 \theta} \dot{\theta}^2 - m g l \cos \theta
     \end{equation}
     which is the first integral of the \(\theta\) equation. (Differentiating this with respect to time recovers the \(\theta\) equation, in \eqref{eq:pendulum-on-moving-support-theta-eom}.) If we write this in the form \(\dv*{\theta}{t} = g\pqty{\theta}\) for some function \(g\pqty{\theta}\), then
     \begin{equation}
         t - t_0 = \int_{\theta\pqty{t_0}}^{\theta\pqty{t}} \frac{\dd{\theta}}{g\pqty{\theta}}
     \end{equation}
-    is the (rather implicit) solution to the equations of motion. We say the solution is \term{reduced to quadrature}.
+    gives the (rather implicit) solution to the equations of motion. We say the solution is \term{reduced to quadrature}.
 \end{example}
 
 \begin{remark}
@@ -560,7 +561,7 @@ The relation between symmetries of Lagrangian and conserved quantities was one o
 \end{figure}
 
 \begin{example}[Spherical Pendulum]
-    We setup a spherical pendulum as illustrated in \autoref{fig:spherical-pendulum}. The location of the mass (with respect to the centre of sphere) is given by
+    We set up a spherical pendulum as illustrated in \autoref{fig:spherical-pendulum}. The location of the mass (with respect to the centre of the sphere) is given by
     \begin{subequations}
         \begin{align}
             x &= l \sin \theta \cos \phi \\
@@ -594,7 +595,7 @@ The relation between symmetries of Lagrangian and conserved quantities was one o
     \end{equation}
     with \(E = \frac{1}{2} m l^2 \dot{\theta}^2 + V_{\text{eff}}\pqty{\theta}\). Hence, we have
     \begin{equation}
-        \dv{\theta}{t} = \sqrt{\frac{2 \pqty{E - V_{\text{eff}}\pqty{\theta}}}{m l^2}}
+        \dv{\theta}{t} = \pm\sqrt{\frac{2 \pqty{E - V_{\text{eff}}\pqty{\theta}}}{m l^2}}
     \end{equation}
     which reduces to a quadrature.
 
@@ -829,7 +830,7 @@ If \(\lambda_r > 0\) for \emph{every} \(r\), then the equilibrium point is \term
     Computing the determinant, we get
     \begin{subequations}
         \begin{align}
-            \det\pqty{\lambda \mathcal{T} - \mathcal{V}} &= \vmqty{\lambda m - k & 0 & k \\ 0 & \lambda M - 2 k & k \\ k & k & \lambda m - k} \\
+            \det\pqty{\lambda \mathcal{T} - \mathcal{V}} &= \vmqty{\lambda m - k & k & 0 \\ k & \lambda M - 2 k & k \\ 0 & k & \lambda m - k} \\
             &= \lambda \pqty{\lambda m - k} \pqty{\lambda m M - k \pqty{2m + M}}.
         \end{align}
     \end{subequations}

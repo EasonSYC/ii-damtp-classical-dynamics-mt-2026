@@ -2,7 +2,7 @@
 
 \subsection{Galilean Space-Time}
 
-The area of classical mechanics is \emph{Galilean space-time}, which is the ``space of \term{events}'' (i.e., points in space and time). Mathematically, this is an \emph{affine space}, heuristically, a ``vector space without a preferred origin''. More precisely, an \term{affine space} is a set \(\AA^n\) together with an associated vector space \(\RR^n\) that acts on \(\AA^n\) as displacements
+The spacetime of classical mechanics is \emph{Galilean space-time}, the ``space of \term{events}'' (i.e., points in space and time). Mathematically, this is an \emph{affine space}, heuristically, a ``vector space without a preferred origin''. More precisely, an \term{affine space} is a set \(\AA^n\) together with an associated vector space \(\RR^n\) that acts on \(\AA^n\) as displacements
 \begin{equation}
     \function{+}{\AA^n \times \RR^n}{\AA^n}{\pqty{a, \vb{v}}}{a + \vb{v}}
 \end{equation}
@@ -24,7 +24,7 @@ A \term{Galilean space-time} is an affine space \(\AA^4\), together with:
     It makes sense for two events to be simultaneous, even if separated in space, unlike special relativity, but there is no notion of ``happens at the same place/same distance apart'' if not simultaneous.
 \end{itemize}
 
-A \term{motion} of a particle is a smooth map \(\functiondomain{x}{I}{\AA^3}\) (where \(I \subset \RR\) is an interval), as illustrate in Figure \ref{fig:motion-of-particle}. The \emph{image} of the map is the particle's \term{trajectory}.
+A \term{motion} of a particle is a smooth map \(\functiondomain{x}{I}{\AA^3}\) (where \(I \subset \RR\) is an interval), as illustrated in Figure \ref{fig:motion-of-particle}. The \emph{image} of the map is the particle's \term{trajectory}.
 
 \begin{figure}[ht!]
     \centering
@@ -33,7 +33,7 @@ A \term{motion} of a particle is a smooth map \(\functiondomain{x}{I}{\AA^3}\) (
     \label{fig:motion-of-particle}
 \end{figure}
 
-The particle's \term{worldline} is the graph of of the map. In other words, it is a smooth map \(\functiondomain{\gamma}{I}{\AA^4}\), such that \(\tau\pqty{\gamma\pqty{t_1} - \gamma\pqty{t_2}} = t_1 - t_2\) for all \(t_1, t_2 \in I\). This rules out a particle moving ``backwards in time'', as illustrated in \autoref{fig:worldline-of-particle}.
+The particle's \term{worldline} is the graph of the map \(x\). In other words, it is a smooth map \(\functiondomain{\gamma}{I}{\AA^4}\) such that \(\tau\pqty{\gamma\pqty{t_1} - \gamma\pqty{t_2}} = t_1 - t_2\) for all \(t_1, t_2 \in I\). This rules out a particle moving ``backwards in time'', as illustrated in \autoref{fig:worldline-of-particle}.
 
 \begin{figure}[ht!]
     \centering
@@ -55,14 +55,14 @@ Given an event \(o \in \AA^4\), we have a space
 \begin{equation}
     \AA_o^3 = \set{a \in \AA^4}{\tau\pqty{a - o} = 0}
 \end{equation}
-of events simultaneous with \(o\). An \term{inertial frame} is a \emph{choice} of identification of \(\AA^4 = \RR \times \RR^3\) with a preferred origin. this is done by the following. \autoref{fig:inertial-reference-frame} illustrates this process.
+of events simultaneous with \(o\). An \term{inertial frame} is a \emph{choice} of identification of \(\AA^4\) with \(\RR \times \RR^3\), including a preferred origin and spatial axes. This is done as follows. \autoref{fig:inertial-reference-frame} illustrates this process.
 
 \begin{itemize}
     \item We choose an event \(o \in \AA^4\) as the \term{origin}.
     \item We pick a vector \(\vb{e} \in \RR^4\) such that \(\tau\pqty{\vb{e}} = 1\). We can use \(\vb{e}\) to \emph{identify} points on different spaces of simultaneity, by translating through \(t \vb{e}\), some multiple of \(\vb{e}\). Then \(\tau\pqty{t \vb{e}} = t \tau\pqty{\vb{e}} = t\). Parallel lines in direction \(\vb{e}\) are \term{worldline of observers at rest} in this frame, and the line through \(o\) is the \term{worldline of the origin}.
 \end{itemize}
     
-For any other choice of \(\vb{e}'\) with \(\tau\pqty{\vb{e}'} = 1\), we have \(\tau\pqty{\vb{e}' - \vb{e}} = \vb{0}\), i.e., the two choices differ by a purely spacial vector.
+For any other choice of \(\vb{e}'\) with \(\tau\pqty{\vb{e}'} = 1\), we have \(\tau\pqty{\vb{e}' - \vb{e}} = 0\), i.e., the two choices differ by a purely spatial vector.
 
 For any event \(p \in \AA^4\), we can always choose
 \begin{equation}
@@ -79,9 +79,9 @@ with \(\tau\pqty{\vb{x}} = 0\), for \(\vb{x} \in \RR^3\). This gives our identif
 
 \subsection{Galilean Transformations}
 
-The group \(\Gal\pqty{3, 1}\) is the group of \term{Galilean transformations}, which consist of all linear transformations \(\functiondomain{g}{\AA^4}{\AA^4}\) that preserve \(\tau\) and \(\norm{\cdot}\), i.e.,
+The group \(\Gal\pqty{3, 1}\) is the group of \term{Galilean transformations}, which consists of all affine transformations \(\functiondomain{g}{\AA^4}{\AA^4}\) whose induced linear maps preserve \(\tau\) and the spatial norm, i.e.,
 \begin{itemize}
-    \item \(\tau \circ g = \tau\),
+    \item \(\tau\pqty{g\pqty{a} - g\pqty{b}} = \tau\pqty{a - b}\) for all \(a, b \in \AA^4\),
     \item \(\norm{g\pqty{a} - g\pqty{b}} = \norm{a - b}\) for all \(a, b \in \AA^4\) which are simultaneous.
 \end{itemize}
 
@@ -117,7 +117,7 @@ It is clear that these transformations preserve the structure of space-time, but
             \end{equation}
         \end{subequations}
 
-        Iterating this in principle determines the motions, but in practice this might be very hard, since this is a non-linear (\term{quasi-linear}) system of ODEs in general. For example, the \term{three-body problem} which studies three similar masses each moving under gravitational influence of other two. Such \term{chaotic systems} are very sensitive to initial data \(\set{\vb{x}_i\pqty{0}, \dot{\vb{x}}_i \pqty{0}}_{i = 1}^{n}\).
+        Iterating this in principle determines the motions, but in practice this might be very hard, since this is generally a nonlinear (\term{quasi-linear}) system of ODEs. For example, the \term{three-body problem} studies three masses moving under the gravitational influence of one another and can exhibit chaotic behaviour. \term{Chaotic systems} are very sensitive to initial data \(\set{\vb{x}_i\pqty{0}, \dot{\vb{x}}_i \pqty{0}}_{i = 1}^{n}\).
     \end{enumerate}
 \end{remarks}
 
@@ -150,7 +150,7 @@ If \(\vb{x}_i \pqty{t}\) is a solution to \eqref{eq:n2-closed-system}, then so i
 
 Note that it is important to talk about a closed system here, since if the system is not closed, then the forces can depend on time through the motion of other particles outside the system.
 
-\subsubsection{Spacial Translations}
+\subsubsection{Spatial Translations}
 
 If \(\vb{x}_i \pqty{t}\) is a solution to \eqref{eq:n2-closed-system}, then so is \(\vb{x}_i \pqty{t} + \vb{c}\) for all constant vectors \(\vb{c} \in \RR^3\). This implies that the forces can depend on the locations of the particles \emph{only through} the \term{relative separations} between particles, i.e.,
 \begin{equation}
@@ -245,12 +245,12 @@ and by Newton's third law, we have
 and in particular, if the system is closed, then \(\dot{\vb{P}} = \vb{0}\), i.e., the total momentum is conserved.
 
 \subsubsection{Conservation of Angular Momentum}
-The \term{angular momentum} of the \(i\)-th particle is \(\vb{L_i = \vb{x}_i \cross \vb{p}_i}\) (using the origin \(\vb{0}\)), and the \term{total angular momentum of the system} is given by
+The \term{angular momentum} of the \(i\)-th particle about the origin \(\vb{0}\) is \(\vb{L}_i = \vb{x}_i \cross \vb{p}_i\), and the \term{total angular momentum of the system} is given by
 \begin{equation}
     \vb{L} = \sum_{i = 1}^{n} \vb{L}_i.
 \end{equation}
 
-therefore,
+Therefore,
 \begin{equation}
     \dot{\vb{L}} = \sum_{i = 1}^{n} \vb{x}_i \cross \dot{\vb{p}}_i = \sum_{i = 1}^{n} \vb{x}_i \cross \pqty{\vb{F}_i^{\text{ext}} + \sum_{j \neq i} \vb{F}_{ij}}.
 \end{equation}
@@ -296,7 +296,7 @@ and we define the \term{work done} on the \(i\)-th particle by \(\vb{F}_i\) from
     W_i = \int_{\vb{x}_i\pqty{t_\text{i}}}^{\vb{x}_i\pqty{t_\text{f}}} \vb{F}_i \vdot \dd{\vb{x}}_i.
 \end{equation}
 
-The force is said to be \term{conservative} if the work done is independent of the path taken, we have a \term{potential} \(V\) such that
+The force is said to be \term{conservative} if the work done is independent of the path taken, in which case we have a \term{potential} \(V\) such that
 \begin{equation}
     \sum_{i = 1}^{n} \int_{\vb{x}_i\pqty{t_\text{i}}}^{\vb{x}_i\pqty{t_\text{f}}} \vb{F}_i \vdot \dd{\vb{x}}_i = - V \pqty{\set{\vb{x}_j \pqty{t_{\text{f}}}}_{j = 1}^{n}} + V \pqty{\set{\vb{x}_j \pqty{t_{\text{i}}}}_{j = 1}^{n}},
 \end{equation}

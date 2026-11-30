@@ -94,9 +94,9 @@ Note that since the locations \(\vb{r}_i\) of each particle are fixed with respe
 \begin{equation}
     c_a I_{ab} c_b = \sum_{i} m_i \pqty{\abs{\vb{r}_i}^2 \abs{\vb{c}}^2 - \pqty{\vb{r}_i \vdot \vb{c}}^2} = \sum_{i} m_i \abs{\vb{r}_i}^2 \abs{\vb{c}}^2 \pqty{1 - \cos^2 \theta_i} \geq 0,
 \end{equation}
-with equality if and only if all the masses lies along the \(\vb{c}\) direction.
+with equality if and only if all non-zero \(\vb{r}_i\) are parallel to \(\vb{c}\) direction.
 
-Hence, \(\tens{I}\) can be diagonalised, and its eigenvalues \(I_1, I_2, I_3 > 0\). The basis of eigenvectors will be orthogonal and could be chosen to be right-handed orthonormal. This defines a \textit{preferred} body frame, called the \term{principal body axes}, and the eigenvalues are called the \term{principal moments of intertia} of the body.
+Hence, \(\tens{I}\) can be diagonalised, and its eigenvalues \(I_1, I_2, I_3\) are non-negative (and positive for a body not confined to a line). The basis of eigenvectors is orthogonal and can be chosen to be right-handed and orthonormal. This defines a \textit{preferred} body frame, called the \term{principal body axes}, and the eigenvalues are called the \term{principal moments of inertia} of the body.
 
 For continuous bodies, we have
 \begin{equation}
@@ -112,7 +112,7 @@ or in matrix notation,
     \begin{equation}
         \rho\pqty{\vb{x}} = \frac{M \diracdelta\pqty{z}}{\pi a^2},
     \end{equation}
-    where \(\diracdelta\) is the Dirac delta function. By symmetry, the principle axes will lie along the \(z\) direction, and (any choice of) two orthogonal directions in the \(z = 0\) plane. (Alternatively, we can see by symmetry that the moment of inertia tensor is diagonal in the standard basis.)
+    where \(\diracdelta\) is the Dirac delta function. By symmetry, the principal axes lie along the \(z\) direction and along any two orthogonal directions in the \(z = 0\) plane. (Alternatively, we can see by symmetry that the moment of inertia tensor is diagonal in the standard basis.)
 
     We have
     \begin{equation}
@@ -142,7 +142,7 @@ The \term{angular momentum} about the centre of mass of the body is given by
 \begin{subequations}
     \begin{align}
         \vb{L} &= \sum_{i} m_i \vb{r}_i \cross \dot{\vb{r}}_i \\
-        &= \sum_{i} m_i \vb{r}_i \cross \pqty{\vb*{\omega} \cross \vb{r}} \\
+        &= \sum_{i} m_i \vb{r}_i \cross \pqty{\vb*{\omega} \cross \vb{r}_i} \\
         &= \sum_{i} m_i \pqty{\abs{\vb{r}_i}^2 \vb*{\omega} - \pqty{\vb*{\omega} \vdot \vb{r}_i} \vb{r}_i},
     \end{align}
 \end{subequations}
@@ -247,7 +247,7 @@ Therefore, whether our perturbation remains small depends on the sign of \(A\). 
 In other words, rotation about the principal body axes with the \term{greatest} or \term{least} moment of inertia is stable, whereas rotation around the \term{intermediate} axis is unstable.
 
 \begin{example}
-    This is sometimes called the \term{tennis racket effect}, or the \term{Dzhanibekov effect}. Consider a table tennis bat. We expect the principle body axis to be one normal to the plane, one along the handle, and one along the width of the bat.
+    This is sometimes called the \term{tennis racket effect}, or the \term{Dzhanibekov effect}. Consider a table tennis bat. Its principal body axes are normal to the plane, along the handle, and along the width of the bat.
 
     The one with the greatest moment of inertia is the one normal to the plane, since the mass is distributed farthest from this axis. The one with the least moment of inertia is the one along the handle, since the mass is concentrated near this axis. The intermediate axis is along the width of the bat.
 
@@ -291,7 +291,7 @@ Interpolate between the solutions, we get \autoref{fig:inertial-ellipsoids}. Som
     \label{fig:inertial-ellipsoids}%
 \end{figure}
 
-In the principle body frame, \(\vb*{\omega}\pqty{t}\) traces out the curve forming the intersection of these ellipoids for given \(\pqty{E, \vb{L}^2}\). This curves is called the \term{polhode}. (This also leads to the stability analysis conducted above.) This curve, and the two ellipsoids, are fixed in the \emph{body frame}. In the space frame, consider the following.
+In the principal body frame, \(\vb*{\omega}\pqty{t}\) traces the intersection of these ellipsoids for given \(\pqty{E, \vb{L}^2}\). This curve is called the \term{polhode}. (This also leads to the stability analysis conducted above.) The curve and the two ellipsoids are fixed in the \emph{body frame}. In the space frame, consider the following.
 
 Since
 \begin{equation}
@@ -315,7 +315,7 @@ So far, we have considered \(\vb*{\omega}\) in the body frame, but we have not p
     \begin{equation}
         \tens{R}_{\tilde{\vb{e}}_3}\pqty{\phi} = \pmqty{\cos \phi & \sin \phi & 0 \\ -\sin \phi & \cos \phi & 0 \\ 0 & 0 & 1},
     \end{equation}
-    with \(\vb{e}_a' = R_{\tilde{\vb{e}}_3}\pqty{\phi}_{ab} \tilde{\vb{e}}_a\).
+    with \(\vb{e}_a' = R_{\tilde{\vb{e}}_3}\pqty{\phi}_{ab} \tilde{\vb{e}}_b\).
 
     \item Next, rotate by angle \(\theta\) about the new \(\vb{e}_1'\) axis. This rotation is parametrised by
     \begin{equation}
@@ -367,7 +367,7 @@ with \(\vb{e}_a \pqty{t} = R_{ab}\pqty{\psi, \theta, \phi} \tilde{\vb{e}}_b\).
 
 \subsubsection{Angular Velocity in Terms of Euler Angles}
 
-We recall that \(\omega_a = \kronecker_{abc} \pqty{\dot{\tens{R}} \tens{R}\inverse}_{bc}\). In principle, we can now express \(\vb*{\omega} \pqty{t}\) in terms of Euler angles by evaluating \(\dot{\tens{R}} \tens{R}\inverse\) using this explicit matrix.
+We recall that \(\omega_a = \frac{1}{2}\levicivita_{abc} \pqty{\dot{\tens{R}} \tens{R}\inverse}_{bc}\). In principle, we can now express \(\vb*{\omega} \pqty{t}\) in terms of Euler angles by evaluating \(\dot{\tens{R}} \tens{R}\inverse\) using this explicit matrix.
 
 Alternatively, note that if we change our Euler angles by a small amount
 \begin{equation}
@@ -403,7 +403,7 @@ Consider an axisymmetric top \(I_1 = I_2 \neq I_3\) with mass \(M\), spinning in
     \label{fig:heavy-symmetric-top}%
 \end{figure}
 
-In the principle body axes, the system is described by the Lagrangian
+In the principal body axes, the system is described by the Lagrangian
 \begin{subequations}
     \begin{align}
         L &= \frac{1}{2} \omega_a I_{ab} \omega_b - M g l \cos \theta \\
@@ -473,7 +473,7 @@ There are several possibilities here:
 \begin{enumerate}[label=(\alph*)]
     \item \(\dot{\phi} > 0\) at both \(u = u_1\) and \(u = u_2\)
     \item \(\dot{\phi} > 0\) at \(u = u_1\) but \(\dot{\phi} < 0\) at \(u = u_2\),so there will be ``loops'' in the motion
-    \item \(\dot{\phi} > 0\) at \(u = u_1\) but \(\dot{\phi} = 0\) at \(u = u_2\), so the motion is ``cuspy'' at the maximum value of \(\theta\)
+    \item \(\dot{\phi} > 0\) at \(u = u_1\) but \(\dot{\phi} = 0\) at \(u = u_2\), so the motion is ``cuspy'' at the minimum value of \(\theta\)
 \end{enumerate}
 
 The three cases are shown in \autoref{fig:motion-heavy-symmetric-top}, respectively.
@@ -504,7 +504,7 @@ The three cases are shown in \autoref{fig:motion-heavy-symmetric-top}, respectiv
     \label{fig:motion-heavy-symmetric-top}%
 \end{figure}
 
-The rotation around tis own \(\vb{e}_3\) axis is the \term{spin}. Motion in \(\theta\) is the \term{nutation} (``bobbling up and down''), and motion in \(\phi\) is the \term{precession} (``wobbling around'').
+The rotation around its own \(\vb{e}_3\) axis is the \term{spin}. Motion in \(\theta\) is the \term{nutation} (``bobbing up and down''), and motion in \(\phi\) is the \term{precession} (``wobbling around'').
 
 \paragraph{Letting the Top Go}
 
@@ -539,7 +539,7 @@ Then we have
 
 This is a quadratic in \(\dot{\phi}\), and has two real solutions provided the discriminant \(p_\psi^2 - 4 I_1 M g l \cos \theta_0 > 0\) is positive. But recall \(p_\psi = I_3 \omega_3\), hence this motion is possible, only when
 \begin{equation}
-    \omega_3 > \frac{2}{I_3} \sqrt{I_1 M g l \cos \theta_0}.
+    \abs{\omega_3} \geq \frac{2}{I_3} \sqrt{I_1 M g l \cos \theta_0}.
 \end{equation}
 
 If this inequality is violated, the top falls over.
