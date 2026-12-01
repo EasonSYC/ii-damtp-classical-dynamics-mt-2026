@@ -1424,3 +1424,101 @@ where \(\gamma_b\) is a cycle of the torus \(\torus^n\), and we have
     \end{equation}
     the system completes an orbit in \(\phi \sim \phi + 2\pi\) at the same rate as it completes a radial orbit. In general, the rate could be different, but the since the form of the Hamiltonian is symmetric in \(I_r\) and \(I_{\phi}\), the rates are equal. This means that orbits are closed.
 \end{example}
+
+\subsection{Adiabatic Invariants}
+
+Suppose our Hamiltonian depends on some parameter \(\lambda\) which varies `slowly' in time, i.e., \(\lambda\pqty{t} = \Lambda\pqty{s}\), where \(s = \flatfrac{\epsilon t}{T}\) is the ratio of time to a typical period time \(T\) of the system, and \(0 < \epsilon \ll 1\). Then the energy is no longer conserved, and the phase space trajectories themselves also vary in time.
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=0.5\textwidth]{fig/trajectory-in-phase-space-over-time.png}
+    \caption{Trajectory in Phase Space over Time}
+    \label{fig:trajectory-in-phase-space-over-time}%
+\end{figure}
+
+Over times of order \(\flatfrac{T}{\epsilon}\), these changes might be significant. An \term{adiabatic invariant} is a quantity \(I\pqty{t}\), which behaves as
+\begin{equation}
+    \frac{\abs{I\pqty{t} - I\pqty{0}}}{\abs{I\pqty{0}}} < c \epsilon
+\end{equation}
+for all \(t \in \oointv{0}{\flatfrac{T}{\epsilon}}\) and some constant \(c\).
+
+We claim that the action variable \(I\pqty{E, \lambda}\) is itself an adiabatic invariant. Recall first that for fixed \(\lambda\), we have
+\begin{equation}
+    \dot{\theta} = \pdv{\tilde{H}}{I} = \omega\pqty{E, \lambda},
+\end{equation}
+and hence we have
+\begin{equation}
+    \theta\pqty{t} = \theta\pqty{0} + \omega\pqty{E, \lambda} t.
+\end{equation}
+
+Then note that
+\begin{subequations}
+    \begin{align}
+        \pdv{I\pqty{E, \lambda}}{t} &= \rightbar{\pdv{I}{E}}_{\lambda} \dot{E} + \rightbar{\pdv{I}{\lambda}}_{E} \dot{\lambda} \\
+        &= \frac{T\pqty{E, \lambda}}{2\pi} \pdv{H}{t} + \dot{\lambda} \rightbar{\pdv{\lambda}}_{E} \frac{1}{2\pi} \oint p\pqty{E, q, \lambda} \dd{q}.
+    \end{align}
+\end{subequations}
+
+Bringing the derivative into the integral, we have
+\begin{equation}
+    \rightbar{\pdv{\lambda}}_{E} \oint p\pqty{E, q, \lambda} \dd{q} = \oint \rightbar{\pdv{p}{\lambda}}_{E, q} \dd{q} = \int_{0}^{T\pqty{E, \lambda}} \rightbar{\pdv{p}{\lambda}}_{E, q} \dv{q}{t'} \dd{t'}.
+\end{equation}
+
+But using Hamilton's equations, we have
+\begin{equation}
+    \dv{q}{t} = \rightbar{\pdv{H}{p}}_{q, \lambda},
+\end{equation}
+and hence
+\begin{equation}
+    \rightbar{\pdv{\lambda}}_{E} \oint p\pqty{E, q, \lambda} \dd{q} = \int_{0}^{T\pqty{E, \lambda}} \rightbar{\pdv{p}{\lambda}}_{E, q} \dv{q}{t'} \dd{t'} = \int_{0}^{T\pqty{E, \lambda}} \rightbar{\pdv{p}{\lambda}}_{E, q} \rightbar{\pdv{H}{p}}_{q, \lambda} \dd{t'}.
+\end{equation}
+
+We now use the fact that on a surface of constant energy \(H\pqty{q, p, \lambda} = E\), that
+\begin{equation}
+    \rightbar{\pdv{H}{\lambda}}_{q, p} + \rightbar{\pdv{H}{p}}_{q, \lambda} \rightbar{\pdv{p}{\lambda}}_{E, q} = 0,
+\end{equation}
+
+Finally, putting everything together, we have
+\begin{equation}
+    \pdv{I}{t} = \frac{T\pqty{E, \lambda}}{2\pi} \pdv{H}{t} - \frac{\dot{\lambda}}{2 \pi} \int_{0}^{T\pqty{E, \lambda}} \rightbar{\pdv{H}{\lambda}}_{p, q} \dd{t'}
+\end{equation}
+but the Hamiltonian depends on time through \(\lambda\pqty{t}\), and hence
+\begin{equation}
+    \pdv{I}{t} = \frac{\dot{\lambda} T\pqty{E, \lambda}}{2\pi} \bqty{\pdv{H}{\lambda} - \frac{1}{T\pqty{E, \lambda}} \int_{0}^{T\pqty{E, \lambda}} \rightbar{\pdv{H}{\lambda}}_{p, q} \dd{t'}}.
+\end{equation}
+
+The square brackets contain the difference between the instantaneous value of \(\pdv*{H}{\lambda}\) and the average value over an orbit.
+
+
+We now use the fact that out parameter is changing \emph{slowly} to write this as
+\begin{equation}
+    \pdv{I}{t} = \frac{\epsilon \Lambda'}{2\pi} \bqty{\pdv{H}{\lambda} - \frac{1}{T\pqty{E, \lambda}} \int_{0}^{T\pqty{E, \lambda}} \rightbar{\pdv{H}{\lambda}}_{p, q} \dd{t'}}
+\end{equation}
+where \(\Lambda' = \dv*{\Lambda}{s}\). The square brackets are also \(< \kappa \epsilon\) for some constant \(\kappa\), so the left-hand side changes on the order of \(\pdv*{I}{t} \sim \epsilon^2\). Hence, we have
+\begin{equation}
+    \frac{\abs{I\pqty{t} - I\pqty{0}}}{\abs{I\pqty{0}}} < c \epsilon
+\end{equation}
+for some constant \(c\), and for all \(0 < t < \flatfrac{T}{\epsilon}\). Hence, \(I\pqty{t}\) is an adiabatic invariant.
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=0.5\textwidth]{fig/particle-free-motion-bounded.png}
+    \caption{Particle in Free Motion Bounded by Hard Walls}
+    \label{fig:particle-free-motion-bounded}%
+\end{figure}
+
+\begin{example}
+    Consider a particle which travels freely in \(- a < x < a\) and reflects elastically off hard walls at \(\abs{x} = a\), as in \autoref{fig:particle-free-motion-bounded}. Its phase space trajectory (for fixed walls) is a rectangle, as shown in \autoref{fig:particle-free-motion-bounded-phase-space-trajectory}, and hence
+    \begin{equation}
+        I = \frac{1}{2\pi} \oint p \dd{x} = \frac{2}{\pi} p_0 a = \frac{2}{\pi} mva.
+    \end{equation}
+
+    Now suppose that we slowly vary \(a \mapsto a\pqty{t}\). Since \(I\) is an adiabatic invariant, the product \(\abs{v \pqty{t} a \pqty{t}}\) must remain constant (to good accuracy) over many collisions. Hence, averaged over periods, we have \(\angBrac{v\pqty{t}} \sim \flatfrac{1}{a\pqty{t}}\).
+\end{example}
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=0.5\textwidth]{fig/particle-free-motion-bounded-phase-space-trajectory.png}
+    \caption{Phase Space Trajectory of Particle}
+    \label{fig:particle-free-motion-bounded-phase-space-trajectory}%
+\end{figure}
