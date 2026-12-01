@@ -1438,7 +1438,7 @@ Suppose our Hamiltonian depends on some parameter \(\lambda\) which varies `slow
 
 Over times of order \(\flatfrac{T}{\epsilon}\), these changes might be significant. An \term{adiabatic invariant} is a quantity \(I\pqty{t}\), which behaves as
 \begin{equation}
-    \frac{\abs{I\pqty{t} - I\pqty{0}}}{\abs{I\pqty{0}}} < c \epsilon
+    \frac{\abs{I\pqty{t} - I\pqty{0}}}{\abs{I\pqty{0}}} < c \epsilon,
 \end{equation}
 for all \(t \in \oointv{0}{\flatfrac{T}{\epsilon}}\) and some constant \(c\).
 
@@ -1487,14 +1487,15 @@ but the Hamiltonian depends on time through \(\lambda\pqty{t}\), and hence
     \pdv{I}{t} = \frac{\dot{\lambda} T\pqty{E, \lambda}}{2\pi} \bqty{\pdv{H}{\lambda} - \frac{1}{T\pqty{E, \lambda}} \int_{0}^{T\pqty{E, \lambda}} \rightbar{\pdv{H}{\lambda}}_{p, q} \dd{t'}}.
 \end{equation}
 
-The square brackets contain the difference between the instantaneous value of \(\pdv*{H}{\lambda}\) and the average value over an orbit.
+The square brackets contain the difference between the instantaneous value of \(\pdv*{H}{\lambda}\) and its average value over an orbit.
 
 
-We now use the fact that out parameter is changing \emph{slowly} to write this as
+Since \(\dot{\lambda} = \flatfrac{\epsilon \Lambda'\pqty{s}}{T_*}\), where \(\Lambda' = \dv*{\Lambda}{s}\), this becomes
 \begin{equation}
     \pdv{I}{t} = \frac{\epsilon \Lambda'}{2\pi} \bqty{\pdv{H}{\lambda} - \frac{1}{T\pqty{E, \lambda}} \int_{0}^{T\pqty{E, \lambda}} \rightbar{\pdv{H}{\lambda}}_{p, q} \dd{t'}}
 \end{equation}
-where \(\Lambda' = \dv*{\Lambda}{s}\). The square brackets are also \(< \kappa \epsilon\) for some constant \(\kappa\), so the left-hand side changes on the order of \(\pdv*{I}{t} \sim \epsilon^2\). Hence, we have
+
+The square brackets are also \(< \kappa \epsilon\) for some constant \(\kappa\), so the left-hand side changes on the order of \(\pdv*{I}{t} \sim \epsilon^2\). Hence, we have
 \begin{equation}
     \frac{\abs{I\pqty{t} - I\pqty{0}}}{\abs{I\pqty{0}}} < c \epsilon
 \end{equation}
