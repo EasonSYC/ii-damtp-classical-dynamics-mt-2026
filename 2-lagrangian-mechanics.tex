@@ -338,12 +338,12 @@ Which of the two strategies above is simpler depends on the problem.
     \begin{subequations}
         \begin{align}
             L &= \frac{1}{2} m \dot{\vb{x}}^2 - mg z \\
-            &= ma^2 \pqty{\frac{1}{2} \dot{\psi}^2 - V_{\text{eff}}},
+            &= ma^2 \pqty{\frac{1}{2} \dot{\psi}^2 - V_{\textEff}},
         \end{align}
     \end{subequations}
     where the effective potential is given by
     \begin{equation}
-        V_{\text{eff}} \pqty{\psi} = \frac{1}{a} \pqty{- g \cos \psi - \frac{1}{2} a \omega^2 \sin^2 \psi}.
+        V_{\textEff} \pqty{\psi} = \frac{1}{a} \pqty{- g \cos \psi - \frac{1}{2} a \omega^2 \sin^2 \psi}.
     \end{equation}
 
     Then the Euler--Lagrange equations give
@@ -352,17 +352,17 @@ Which of the two strategies above is simpler depends on the problem.
     \end{equation}
     which gives
     \begin{equation}
-        \ddot{\psi} = - \pdv{V_{\text{eff}}}{\psi}.
+        \ddot{\psi} = - \pdv{V_{\textEff}}{\psi}.
     \end{equation}
 
-    Consider a solution of the form \(\dot{\psi} = 0\), so the bead sits at fixed angle in the \(z\)-axis. This solution must be at a critical point of the effective potential, i.e., \(\pdv*{V_{\text{eff}}}{\psi} = 0\), which gives
+    Consider a solution of the form \(\dot{\psi} = 0\), so the bead sits at fixed angle in the \(z\)-axis. This solution must be at a critical point of the effective potential, i.e., \(\pdv*{V_{\textEff}}{\psi} = 0\), which gives
     \begin{equation}
         \sin \psi \pqty{g - a \omega^2 \cos \psi} = 0.
     \end{equation}
 
     If \(\sin \psi = 0\), then \(\psi = 0\) or \(\psi = \pi\), and if \(g - a \omega^2 \cos \psi = 0\), then \(\cos \psi = \flatfrac{g}{a \omega^2}\), provided \(\omega^2 \geq \flatfrac{g}{a}\).
 
-    We consider the stability of these solutions by sketching the effective potential \(V_{\text{eff}}\) against \(\psi\), as in \autoref{fig:effective-potential-stability}. Observe that \(\psi = \pi\) is always unstable, while \(\psi = 0\) is stable when \(\omega^2 < \flatfrac{g}{a}\) and unstable when \(\omega^2 > \flatfrac{g}{a}\). The solution \(\cos \psi = \flatfrac{g}{a \omega^2}\) is stable whenever it exists.
+    We consider the stability of these solutions by sketching the effective potential \(V_{\textEff}\) against \(\psi\), as in \autoref{fig:effective-potential-stability}. Observe that \(\psi = \pi\) is always unstable, while \(\psi = 0\) is stable when \(\omega^2 < \flatfrac{g}{a}\) and unstable when \(\omega^2 > \flatfrac{g}{a}\). The solution \(\cos \psi = \flatfrac{g}{a \omega^2}\) is stable whenever it exists.
 \end{example}
 
 \begin{figure}[ht!]
@@ -589,17 +589,17 @@ The relation between symmetries of Lagrangian and conserved quantities was one o
     \end{equation}
     which is the first integral of the \(\theta\) equation of motion.
 
-    We may write this in terms of an effective potential \(V_{\text{eff}}\pqty{\theta}\) as
+    We may write this in terms of an effective potential \(V_{\textEff}\pqty{\theta}\) as
     \begin{equation}
-        V_{\text{eff}} \pqty{\theta} = \frac{p_\phi^2}{2 m l^2 \sin^2 \theta} - m g l \cos \theta
+        V_{\textEff} \pqty{\theta} = \frac{p_\phi^2}{2 m l^2 \sin^2 \theta} - m g l \cos \theta
     \end{equation}
-    with \(E = \frac{1}{2} m l^2 \dot{\theta}^2 + V_{\text{eff}}\pqty{\theta}\). Hence, we have
+    with \(E = \frac{1}{2} m l^2 \dot{\theta}^2 + V_{\textEff}\pqty{\theta}\). Hence, we have
     \begin{equation}
-        \dv{\theta}{t} = \pm\sqrt{\frac{2 \pqty{E - V_{\text{eff}}\pqty{\theta}}}{m l^2}}
+        \dv{\theta}{t} = \pm\sqrt{\frac{2 \pqty{E - V_{\textEff}\pqty{\theta}}}{m l^2}}
     \end{equation}
     which reduces to a quadrature.
 
-    Although this is very tough to solve, we can try to understand the motion by plotting \(V_{\text{eff}} \pqty{\theta}\), assuming \(p_\phi \neq 0\). For a fixed \(p_{\phi}\), \(V_{\text{eff}}\) looks quadratic, and the motion will be confined within some range of \(\oointv{\theta_0}{\theta_1}\) where \(V_{\text{eff}}\pqty{\theta_0} = V_{\text{eff}}\pqty{\theta_1} = E\), as demonstrated in \autoref{fig:spherical-pendulum-effective-potential} -- there is a ``centrifugal barrier'' term here, just like planetary circular motion. The ball will therefore ``bob up and down'' between the two angles, as illustrated in \autoref{fig:spherical-pendulum-motion}.
+    Although this is very tough to solve, we can try to understand the motion by plotting \(V_{\textEff} \pqty{\theta}\), assuming \(p_\phi \neq 0\). For a fixed \(p_{\phi}\), \(V_{\textEff}\) looks quadratic, and the motion will be confined within some range of \(\oointv{\theta_0}{\theta_1}\) where \(V_{\textEff}\pqty{\theta_0} = V_{\textEff}\pqty{\theta_1} = E\), as demonstrated in \autoref{fig:spherical-pendulum-effective-potential} -- there is a ``centrifugal barrier'' term here, just like planetary circular motion. The ball will therefore ``bob up and down'' between the two angles, as illustrated in \autoref{fig:spherical-pendulum-motion}.
 \end{example}
 
 \begin{figure}[ht!]

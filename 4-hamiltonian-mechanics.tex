@@ -1395,19 +1395,19 @@ where \(\gamma_b\) is a cycle of the torus \(\torus^n\), and we have
     \begin{subequations}
         \begin{align}
             I_r &= \frac{1}{2\pi} \oint p_r \dd{r} \\
-            &= \frac{1}{2\pi} 2 \int_{r_{\text{min}}}^{r_{\text{max}}} p_r \dd{r_r} \\
-            &= \frac{1}{\pi} \int_{r_{\text{min}}}^{r_{\text{max}}} \sqrt{2m \pqty{E + \frac{k}{r}} - \frac{I_\phi^2}{r^2}} \dd{r} \\
-            &= \frac{\sqrt{2m\abs{E}}}{\pi} \int_{r_{\text{min}}}^{r_{\text{max}}} \sqrt{\pqty{1 - \frac{r_{\text{min}}}{r}} \pqty{\frac{r_{\text{max}}}{r} - 1}} \dd{r},
+            &= \frac{1}{2\pi} 2 \int_{r_{\min}}^{r_{\max}} p_r \dd{r_r} \\
+            &= \frac{1}{\pi} \int_{r_{\min}}^{r_{\max}} \sqrt{2m \pqty{E + \frac{k}{r}} - \frac{I_\phi^2}{r^2}} \dd{r} \\
+            &= \frac{\sqrt{2m\abs{E}}}{\pi} \int_{r_{\min}}^{r_{\max}} \sqrt{\pqty{1 - \frac{r_{\min}}{r}} \pqty{\frac{r_{\max}}{r} - 1}} \dd{r},
         \end{align}
     \end{subequations}
     where
     \begin{equation}
-        r_{\text{max}, \text{min}} = \frac{k \pm \sqrt{k^2 - \flatfrac{2 \abs{E} I_\phi^2}{m}}}{2 \abs{E}}.
+        r_{\max, \min} = \frac{k \pm \sqrt{k^2 - \flatfrac{2 \abs{E} I_\phi^2}{m}}}{2 \abs{E}}.
     \end{equation}
 
     Calculating the integral gives
     \begin{equation}
-        \int_{r_{\text{min}}}^{r_{\text{max}}} \sqrt{\pqty{1 - \frac{r_{\text{min}}}{r}} \pqty{\frac{r_{\text{max}}}{r} - 1}} \dd{r} = \frac{\pi}{2} \pqty{r_{\text{max}} + r_{\text{min}}} - \pi \sqrt{r_{\text{max}} r_{\text{min}}},
+        \int_{r_{\min}}^{r_{\max}} \sqrt{\pqty{1 - \frac{r_{\min}}{r}} \pqty{\frac{r_{\max}}{r} - 1}} \dd{r} = \frac{\pi}{2} \pqty{r_{\max} + r_{\min}} - \pi \sqrt{r_{\max} r_{\min}},
     \end{equation}
     which then gives
     \begin{equation}
